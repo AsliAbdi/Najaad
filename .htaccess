@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Map assets directory directly to public/assets
+    RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+
+    # Send everything else to public/index.php if it is not an existing file/directory
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/index.php [L,QSA]
+</IfModule>
